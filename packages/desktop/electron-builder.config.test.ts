@@ -14,9 +14,9 @@ import { CLI_BINARIES, nodePtyPackage } from "./script/utils"
 const { FileMatcher } = createRequire(import.meta.resolve("electron-builder"))("app-builder-lib/out/fileMatcher")
 
 const channels = [
-  { channel: "dev", appId: "ai.larpcode.desktop.dev" },
-  { channel: "beta", appId: "ai.larpcode.desktop.beta" },
-  { channel: "prod", appId: "ai.larpcode.desktop" },
+  { channel: "dev", appId: "app.azurecode.desktop.dev" },
+  { channel: "beta", appId: "app.azurecode.desktop.beta" },
+  { channel: "prod", appId: "app.azurecode.desktop" },
 ] as const
 
 function load(channel: string, target?: string): Configuration {
@@ -51,8 +51,8 @@ function trimFilter(dir: string, config: Configuration) {
 test.each(channels)("channel identity for $channel", ({ channel, appId }) => {
   const config = load(channel)
   expect(config.appId).toBe(appId)
-  // LarpCode updates itself from its own public releases, never OpenCode's
-  // update service. The custom updater reads update.json; this generic feed is
+  // This metadata points to the upstream project. Azure Code disables its
+  // custom updater until a fork feed is available. This generic feed is
   // only what electron-builder records for packaged metadata.
   expect(config.publish).toEqual({
     provider: "generic",

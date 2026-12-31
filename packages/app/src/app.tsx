@@ -60,7 +60,7 @@ export function AppBaseProviders(
 ) {
   return (
     <MetaProvider>
-      <Title>LarpCode</Title>
+      <Title>Azure Code</Title>
       <Font />
       <ThemeProvider onThemeApplied={(mode, scheme) => props.onThemeApplied?.(mode, scheme)}>
         <LarpcodeThemeProvider />

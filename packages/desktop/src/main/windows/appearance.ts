@@ -38,7 +38,7 @@ const TRANSPARENT_BACKGROUND = "#00000000"
 
 export function windowAppearance(path: Path.Path, paths: DesktopPaths.Resolved) {
   return {
-    title: "LarpCode",
+    title: "Azure Code",
     icon: iconPath(path, paths),
     // Every curated kit paints an opaque base. The window is never per-pixel
     // transparent, so the compositor can keep it on the fast path.

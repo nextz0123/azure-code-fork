@@ -27,7 +27,7 @@ export const LODGER_GEOMETRY = {
   pinSlot: { x: 166.5, y: 10.5 },
   notch: { x: 164.6, y: 8.6, size: 3.8 },
   grip: { x: 153, y: 8, w: 18, h: 14 },
-  letterIndex: 5,
+  letterIndex: 6,
   ground: 36,
   home: 246,
 } as const

@@ -13,7 +13,7 @@ const packageDir = path.dirname(fileURLToPath(import.meta.url))
 
 // The Electron 42 packaging update briefly installed Linux launchers/icons under
 // "opencode-desktop". Keep that hidden desktop entry around so existing GNOME/KDE
-// pins still resolve. LarpCode now uses its own app id, so this legacy entry only
+// pins still resolve. Azure Code now uses its own app id, so this legacy entry only
 // keeps an old upstream launcher hidden instead of breaking desktop integration.
 const legacyDesktopEntry = path.join(packageDir, "resources", "linux", "opencode-desktop.desktop")
 
@@ -61,14 +61,14 @@ function resolveVersion(): string | undefined {
 }
 
 const APP_IDS = {
-  dev: "ai.larpcode.desktop.dev",
-  beta: "ai.larpcode.desktop.beta",
-  prod: "ai.larpcode.desktop",
+  dev: "app.azurecode.desktop.dev",
+  beta: "app.azurecode.desktop.beta",
+  prod: "app.azurecode.desktop",
 } as const
 
 // libappimage (used by AppImageLauncher) resolves the .desktop entry inside an
 // AppImage by globbing `*.desktop` at the squashfs root. If the main
-// executable itself ends in `.desktop` (prod appId `ai.larpcode.desktop`), the
+// executable itself ends in `.desktop` (prod appId `app.azurecode.desktop`), the
 // ELF binary matches the glob and is parsed as a desktop entry, so
 // integration fails with `Malformed desktop entry: Unexpected char '\x7f' at 0`
 // (0x7F is the first byte of the ELF magic).
@@ -92,8 +92,8 @@ const getBase = (appId: string): Configuration => {
       buildResources: "resources",
     },
     // Linux launchers are .desktop files, so this is the desktop file name,
-    // not just the app id. For prod, app id "ai.larpcode.desktop" becomes
-    // "ai.larpcode.desktop.desktop".
+    // not just the app id. For prod, app id "app.azurecode.desktop" becomes
+    // "app.azurecode.desktop.desktop".
     // https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html
     // https://www.electron.build/docs/linux/
     // Release builds take their version from OPENCODE_VERSION / VERSION instead of rewriting package.json.
@@ -213,7 +213,7 @@ const getBase = (appId: string): Configuration => {
       target: ["dmg", "zip"],
     },
     protocols: {
-      name: "LarpCode",
+      name: "Azure Code",
       schemes: ["opencode"],
     },
     win: {
@@ -233,7 +233,7 @@ const getBase = (appId: string): Configuration => {
       category: "Development",
       executableName: linuxExecutableName(appId),
       // Derive the installed `.desktop` filename from `desktopName`
-      // (`ai.larpcode.desktop.desktop` for prod) instead of `executableName`,
+      // (`app.azurecode.desktop.desktop` for prod) instead of `executableName`,
       // so window association is unaffected by the executable rename above.
       syncDesktopName: true,
       desktop: {
@@ -258,7 +258,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Dev",
+        productName: "Azure Code Dev",
         publish: {
           provider: "generic",
           url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
@@ -276,8 +276,8 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode Beta",
-        protocols: { name: "LarpCode Beta", schemes: ["opencode"] },
+        productName: "Azure Code Beta",
+        protocols: { name: "Azure Code Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
           url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
@@ -295,8 +295,8 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "LarpCode",
-        protocols: { name: "LarpCode", schemes: ["opencode"] },
+        productName: "Azure Code",
+        protocols: { name: "Azure Code", schemes: ["opencode"] },
         publish: {
           provider: "generic",
           url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",

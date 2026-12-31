@@ -75,7 +75,7 @@ const displays = {
   matching: (bounds: Electron.Rectangle) => screen.getDisplayMatching(bounds).bounds,
 }
 
-// LarpCode splash sentinel. The WPF splash polls a flag file instead of a
+// Azure Code splash sentinel. The WPF splash polls a flag file instead of a
 // window-title heuristic that drifts whenever the first-paint title changes,
 // which left the splash on screen until its 90s deadline. Writing a flag the
 // moment the first window shows gives the splash a deterministic close signal
@@ -124,7 +124,7 @@ export function createEarlyWindow() {
     height: state.height,
     show: !deferReveal,
     autoHideMenuBar: true,
-    title: "LarpCode",
+    title: "Azure Code",
     icon: path.join(icons, `icon.${process.platform === "win32" ? "ico" : "png"}`),
     // The first window is adopted by the full window manager and starts on
     // the opaque stored base, matching windowAppearance().

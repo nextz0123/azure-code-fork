@@ -1,6 +1,6 @@
 {
-  "name": "LarpCode",
-  "short_name": "LarpCode",
+  "name": "Azure Code",
+  "short_name": "Azure Code",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -18,7 +18,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#17181C",
-  "background_color": "#17181C",
+  "theme_color": "#071935",
+  "background_color": "#071935",
   "display": "standalone"
 }

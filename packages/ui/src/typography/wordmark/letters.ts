@@ -1,9 +1,4 @@
-// Shared LarpCode wordmark geometry: eight block letters L A R P C O D E on a
-// 234x42 viewBox. Every glyph sits in a 24x30 box (y=6..36) at x = 0, 30, ...
-// 210 on a 3px pixel grid, matching the 78x14 pin board. Each letter records its
-// pivot (`cx`), the counter shadow (`weak`), the main fill (`stem`), and the
-// accent token (`fill`): LARP use --icon-base, CODE uses --icon-strong-base.
-
+// Azure Code keeps the O centred at x=162 for the home screen animation.
 export type WordmarkLetter = {
   readonly letter: string
   readonly cx: number
@@ -16,31 +11,38 @@ export const MARK = { width: 234, height: 42, letterWidth: 24, letterHeight: 30,
 
 export const LETTERS: readonly WordmarkLetter[] = [
   {
-    letter: "L",
-    cx: 12,
-    weak: "M6 24H12V30H6Z",
-    stem: "M0 6H6V36H0ZM6 30H24V36H6Z",
+    letter: "A",
+    cx: 9,
+    weak: "M0 12h18v1h-18Z",
+    stem: "M0 6h18v3H0ZM0 9h18v3H0ZM0 12h6v3H0ZM12 12h6v3H12ZM0 15h6v3H0ZM12 15h6v3H12ZM0 18h18v3H0ZM0 21h18v3H0ZM0 24h6v3H0ZM12 24h6v3H12ZM0 27h6v3H0ZM12 27h6v3H12ZM0 30h6v3H0ZM12 30h6v3H12ZM0 33h6v3H0ZM12 33h6v3H12Z",
     fill: "var(--icon-base)",
   },
   {
-    letter: "A",
-    cx: 42,
-    weak: "M36 15H48V18H36Z",
-    stem: "M30 6H54V12H30ZM30 12H36V36H30ZM48 12H54V36H48ZM36 18H48V24H36Z",
+    letter: "Z",
+    cx: 32,
+    weak: "M23 12h18v1h-18Z",
+    stem: "M23 6h18v3H23ZM23 9h18v3H23ZM35 12h6v3H35ZM32 15h6v3H32ZM29 18h6v3H29ZM29 21h6v3H29ZM26 24h6v3H26ZM23 27h6v3H23ZM23 30h18v3H23ZM23 33h18v3H23Z",
+    fill: "var(--icon-base)",
+  },
+  {
+    letter: "U",
+    cx: 55,
+    weak: "M46 12h18v1h-18Z",
+    stem: "M46 6h6v3H46ZM58 6h6v3H58ZM46 9h6v3H46ZM58 9h6v3H58ZM46 12h6v3H46ZM58 12h6v3H58ZM46 15h6v3H46ZM58 15h6v3H58ZM46 18h6v3H46ZM58 18h6v3H58ZM46 21h6v3H46ZM58 21h6v3H58ZM46 24h6v3H46ZM58 24h6v3H58ZM46 27h6v3H46ZM58 27h6v3H58ZM46 30h18v3H46ZM46 33h18v3H46Z",
     fill: "var(--icon-base)",
   },
   {
     letter: "R",
-    cx: 72,
-    weak: "M66 15H78V18H66Z",
-    stem: "M60 6H84V12H60ZM60 12H66V36H60ZM78 12H84V24H78ZM66 18H78V24H66ZM72 24H78V27H72ZM75 27H81V30H75ZM78 30H84V36H78Z",
+    cx: 78,
+    weak: "M69 12h18v1h-18Z",
+    stem: "M69 6h18v3H69ZM69 9h18v3H69ZM69 12h6v3H69ZM81 12h6v3H81ZM69 15h6v3H69ZM81 15h6v3H81ZM69 18h18v3H69ZM69 21h18v3H69ZM69 24h12v3H69ZM69 27h6v3H69ZM78 27h6v3H78ZM69 30h6v3H69ZM81 30h6v3H81ZM69 33h6v3H69ZM81 33h6v3H81Z",
     fill: "var(--icon-base)",
   },
   {
-    letter: "P",
-    cx: 102,
-    weak: "M96 15H108V18H96Z",
-    stem: "M90 6H114V12H90ZM90 12H96V36H90ZM108 12H114V24H108ZM96 18H108V24H96Z",
+    letter: "E",
+    cx: 101,
+    weak: "M92 12h18v1h-18Z",
+    stem: "M92 6h18v3H92ZM92 9h18v3H92ZM92 12h6v3H92ZM92 15h6v3H92ZM92 18h15v3H92ZM92 21h15v3H92ZM92 24h6v3H92ZM92 27h6v3H92ZM92 30h18v3H92ZM92 33h18v3H92Z",
     fill: "var(--icon-base)",
   },
   {

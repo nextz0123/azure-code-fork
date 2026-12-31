@@ -35,7 +35,8 @@ const POLL_INTERVAL_MS = 6 * 60 * 60 * 1000
 const FETCH_TIMEOUT_MS = 10_000
 const DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000
 
-const UPDATE_FEED = "https://github.com/Tazmyan/LarpCode/releases/latest/download/update.json"
+// Keep the fork independent until Azure Code publishes its own release feed.
+const UPDATE_FEED: string = ""
 
 type UpdateMeta = {
   version: string
@@ -70,6 +71,7 @@ function compareVersions(a: string, b: string): number {
 }
 
 async function fetchLatest(): Promise<UpdateMeta | undefined> {
+  if (!UPDATE_FEED) return undefined
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
   try {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Regenerates every committed LarpCode icon from the single 1024px mark in
+// Regenerates every committed Azure Code icon from the single 1024px mark in
 // packages/ui/src/assets/brand/larpcode-mark.svg:
 //
 //   bun run script/generate-icons.ts
@@ -25,7 +25,7 @@ const desktopIconsDir = path.join(desktopDir, "icons")
 const faviconDir = path.join(repoDir, "packages/ui/src/assets/favicon")
 
 const channels = ["dev", "beta", "prod"] as const
-const background = "#17181C"
+const background = "#071935"
 
 const source = await readFile(sourcePath, "utf8")
 
@@ -34,7 +34,7 @@ const fullBleed = source.replace(/<rect[^>]*\/>/, `<rect width="1024" height="10
 const circular = source.replace(/<rect[^>]*\/>/, `<circle cx="512" cy="512" r="512" fill="${background}"/>`)
 const foreground = source
   .replace(/<rect[^>]*\/>\s*/, "")
-  .replace(/<path([^>]*)\/>/, `<g transform="translate(512 512) scale(0.68) translate(-512 -512)"><path$1/></g>`)
+  .replace('<g id="slime">', '<g id="slime" transform="translate(512 512) scale(0.68) translate(-512 -512)">')
 
 const roundedPng = await sharp(Buffer.from(source), { density: 384 }).resize(1024, 1024).png().toBuffer()
 const fullBleedPng = await sharp(Buffer.from(fullBleed), { density: 384 }).resize(1024, 1024).png().toBuffer()
@@ -188,8 +188,8 @@ await emit(
   path.join(faviconDir, "site.webmanifest"),
   `${JSON.stringify(
     {
-      name: "LarpCode",
-      short_name: "LarpCode",
+      name: "Azure Code",
+      short_name: "Azure Code",
       id: "/",
       start_url: "/",
       scope: "/",
@@ -216,4 +216,4 @@ await emit(
   )}\n`,
 )
 
-console.log(`Generated LarpCode icons from ${path.relative(repoDir, sourcePath)}`)
+console.log(`Generated Azure Code icons from ${path.relative(repoDir, sourcePath)}`)

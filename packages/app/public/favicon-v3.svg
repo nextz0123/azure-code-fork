@@ -1,1 +1,16 @@
-../../ui/src/assets/favicon/favicon-v3.svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" rx="232" fill="#071935"/>
+  <defs>
+    <radialGradient id="gel" cx="46%" cy="27%" r="77%">
+      <stop stop-color="#e4ffff"/><stop offset=".4" stop-color="#92ecff"/><stop offset=".75" stop-color="#38bbff"/><stop offset="1" stop-color="#2460df"/>
+    </radialGradient>
+  </defs>
+  <g id="slime">
+    <path d="M512 202C738 202 931 407 931 632C931 790 735 822 512 822S93 790 93 632C93 407 286 202 512 202Z" fill="url(#gel)" stroke="#8decff" stroke-width="15"/>
+    <path d="M134 636Q190 764 504 764T890 631Q883 802 512 800T134 636" fill="#50deff" opacity=".75"/>
+    <path d="M207 451C222 366 354 258 425 273C458 284 416 314 368 335Q284 377 236 459C222 479 202 474 207 451" fill="white" opacity=".92"/>
+    <ellipse cx="184" cy="524" rx="18" ry="27" fill="white" opacity=".77"/>
+    <path d="M748 339Q759 395 801 402Q758 411 748 466Q737 411 695 402Q737 395 748 339" fill="white"/>
+    <path d="M288 536L430 580L292 602M736 536L594 580L732 602" fill="none" stroke="#092245" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
