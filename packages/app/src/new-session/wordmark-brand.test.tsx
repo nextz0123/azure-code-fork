@@ -20,7 +20,7 @@ function mount(element: () => ReturnType<typeof Wordmark>) {
 
 describe("Azure Code wordmark geometry", () => {
   test("exports nine letters at the shared centres with AZURE and CODE fills", () => {
-    expect(MARK).toEqual({ width: 234, hnine: 42, letterWidth: 24, letterHnine: 30, gap: 6 })
+    expect(MARK).toEqual({ width: 234, height: 42, letterWidth: 24, letterHeight: 30, gap: 6 })
     expect(LETTERS.map((letter) => letter.letter)).toEqual(["A", "Z", "U", "R", "E", "C", "O", "D", "E"])
     expect(LETTERS.map((letter) => letter.cx)).toEqual([9, 32, 55, 78, 101, 132, 162, 192, 222])
     expect(LETTERS.map((letter) => letter.fill)).toEqual([
