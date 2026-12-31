@@ -86,7 +86,7 @@ const getBase = (appId: string): Configuration => {
   const desktopName = `${appId}.desktop`
 
   return {
-    artifactName: "larpcode-desktop-${os}-${arch}.${ext}",
+    artifactName: "azure-code-desktop-${os}-${arch}.${ext}",
     directories: {
       output: "dist",
       buildResources: "resources",
@@ -261,12 +261,12 @@ export function getConfig() {
         productName: "Azure Code Dev",
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/nextz0123/azure-code/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
-          packageName: "opencode-dev",
+          packageName: "azure-code-dev",
           fpm: [rpmNoBuildIdLinksFpm, ...previewCompressionFpm("rpm"), metainfoFpm(appId)],
         },
       }
@@ -280,12 +280,12 @@ export function getConfig() {
         protocols: { name: "Azure Code Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/nextz0123/azure-code/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
-          packageName: "opencode-beta",
+          packageName: "azure-code-beta",
           fpm: [rpmNoBuildIdLinksFpm, ...previewCompressionFpm("rpm"), metainfoFpm(appId)],
         },
       }
@@ -299,11 +299,11 @@ export function getConfig() {
         protocols: { name: "Azure Code", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+          url: "https://github.com/nextz0123/azure-code/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },
-        rpm: { packageName: "opencode", fpm: [rpmNoBuildIdLinksFpm, metainfoFpm(appId), legacyDesktopEntryFpm] },
+        rpm: { packageName: "azure-code", fpm: [rpmNoBuildIdLinksFpm, metainfoFpm(appId), legacyDesktopEntryFpm] },
       }
     }
   }

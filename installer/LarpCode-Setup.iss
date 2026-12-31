@@ -1,4 +1,4 @@
-; LarpCode one-click installer. Bundles the Electron runtime, the desktop app,
+; Azure Code one-click installer. Bundles the Electron runtime, the desktop app,
 ; shortcuts, portable Tor (tor.exe + geoip under {app}\deps\tor\), curl-impersonate,
 ; and the app-scoped WARP helpers (wireproxy + wgcf + usque under {app}\deps\warp\).
 ;
@@ -11,15 +11,15 @@
 ; Build with:  "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" LarpCode-Setup.iss
 ; Output:      dist\LarpCode-Setup.exe
 
-#define AppName       "LarpCode"
+#define AppName       "Azure Code"
 ; AppVersion: injected by the release workflow via ISCC `/DAppVersion=1.1.0`
 ; so Add/Remove Programs and the file VersionInfo match the GitHub release tag
 ; (`v1.1.0`). The fallback covers local builds that never set it.
 #ifndef AppVersion
   #define AppVersion "1.1.0"
 #endif
-#define AppPublisher  "Tazmyan"
-#define AppURL        "https://github.com/Tazmyan/LarpCode"
+#define AppPublisher  "nextz0123"
+#define AppURL        "https://github.com/nextz0123/azure-code"
 ; The primary launcher is the direct-launch .vbs (fast path: ~5s to window).
 ; The in-app Reset/Rotate action runs the reset in-process; no separate reset
 ; shortcut is installed.
@@ -31,7 +31,7 @@
 ; per-machine uninstaller, which required elevation and could be blocked by
 ; endpoint security. Older all-users installs stay in Program Files and can be
 ; removed once from Apps & features.
-AppId={{B7E4D2A9-3C15-4F8B-8D62-9A1E5C7F2B40}
+AppId={{D306FF62-88CA-467D-B591-98CE681E8F75}
 AppName={#AppName}
 AppVersion={#AppVersion}
 ; VersionInfo* drive the file's Properties->Details fields and the string
@@ -46,8 +46,8 @@ VersionInfoCompany={#AppPublisher}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
-DefaultDirName={autopf}\LarpCode
-DefaultGroupName=LarpCode
+DefaultDirName={autopf}\{#AppName}
+DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 DisableDirPage=yes
 DisableReadyPage=no
@@ -63,7 +63,7 @@ SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-UninstallDisplayName=LarpCode
+UninstallDisplayName={#AppName}
 UninstallDisplayIcon={app}\{#AppIconFile}
 SetupIconFile=app\{#AppIconFile}
 AllowNoIcons=yes
@@ -122,7 +122,7 @@ Type: filesandordirs; Name: "{app}\deps\impersonate"
 ; because runasoriginaluser is set on the post-install [Run] entry; for the
 ; pre-[Files] delete we rely on Inno's ability to reach the invoking user's
 ; dir via {localappdata} even when elevated.
-Type: files; Name: "{localappdata}\LarpCode\integrity-cache-*.json"
+Type: files; Name: "{localappdata}\{#AppName}\integrity-cache-*.json"
 
 [Files]
 Source: "app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
@@ -159,29 +159,29 @@ Source: "deps\tor\pt_config.json"; DestDir: "{app}\deps\tor"; Flags: ignoreversi
 
 [Icons]
 ; Primary shortcut - fast direct-launch of Electron, ~5s to window.
-Name: "{group}\LarpCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Launch LarpCode"; AppUserModelID: "ai.larpcode.desktop"
+Name: "{group}\{#AppName}"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Launch {#AppName}"; AppUserModelID: "app.azurecode.desktop"
 ; Command-line launcher for the CLI bundled inside the app. cmd /k keeps the
-; window open after the TUI exits. larpcode.cmd points XDG at LarpCode's private
+; window open after the TUI exits. larpcode.cmd points XDG at Azure Code's private
 ; roots so this never talks to an installed OpenCode's state. The installer adds
 ; {app}\shortcuts to the per-user PATH, so typing `larpcode` works too.
-Name: "{group}\LarpCode CLI"; Filename: "{cmd}"; Parameters: "/k ""{app}\shortcuts\larpcode.cmd"""; WorkingDir: "{%USERPROFILE}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Open the LarpCode command line"
+Name: "{group}\{#AppName} CLI"; Filename: "{cmd}"; Parameters: "/k ""{app}\shortcuts\larpcode.cmd"""; WorkingDir: "{%USERPROFILE}"; IconFilename: "{app}\{#AppIconFile}"; Comment: "Open the {#AppName} command line"
 ; The usage reset action lives inside the app; this build installs no separate
 ; reset shortcut.
-Name: "{group}\Uninstall LarpCode"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\LarpCode"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Tasks: desktopicon; AppUserModelID: "ai.larpcode.desktop"
+Name: "{group}\Uninstall {#AppName}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppIconFile}"; Tasks: desktopicon; AppUserModelID: "app.azurecode.desktop"
 
 [Run]
 ; Egress is app-scoped: the sidecar launches the bundled Tor, wireproxy, wgcf,
-; and usque from {app}\deps on demand and stops them when LarpCode closes. Network
+; and usque from {app}\deps on demand and stops them when Azure Code closes. Network
 ; mode (Direct by default) is chosen in Settings > Network; there is no
 ; install-time init or system-wide WARP service.
 ;
 ; Older installers may have silently installed Cloudflare WARP at this step
 ; and called `warp-cli registration new` / `connect`. Upgrading keeps whatever
-; WARP the user already has; nothing here removes it, and LarpCode never uses
+; WARP the user already has; nothing here removes it, and Azure Code never uses
 ; it.
 
-; Open LarpCode at the end so the user sees it working immediately. The
+; Open Azure Code at the end so the user sees it working immediately. The
 ; shortcut launches the bundled Electron + desktop-pkg under {app}.
 ;
 ; Two entries, one of which fires per run:
@@ -198,7 +198,7 @@ Name: "{autodesktop}\LarpCode"; Filename: "{app}\shortcuts\{#AppExeName}"; Worki
 ; (PrivilegesRequired=lowest), but keeping the flag means a user who
 ; overrides to an elevated install still launches the app under their own
 ; profile (%APPDATA%, %USERPROFILE%, HKCU) instead of the elevated token.
-Filename: "{app}\shortcuts\{#AppExeName}"; Description: "Launch LarpCode now"; WorkingDir: "{app}"; Flags: postinstall nowait shellexec skipifsilent runasoriginaluser
+Filename: "{app}\shortcuts\{#AppExeName}"; Description: "Launch {#AppName} now"; WorkingDir: "{app}"; Flags: postinstall nowait shellexec skipifsilent runasoriginaluser
 Filename: "{app}\shortcuts\{#AppExeName}"; WorkingDir: "{app}"; Flags: nowait shellexec runasoriginaluser; Check: WizardSilent
 
 [UninstallRun]

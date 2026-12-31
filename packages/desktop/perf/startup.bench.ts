@@ -156,10 +156,10 @@ function appId(ctx: LaunchContext<unknown>) {
   const name = basename(ctx.exe!, ".exe")
 
   return /beta/i.test(name)
-    ? "ai.larpcode.desktop.beta"
+    ? "app.azurecode.desktop.beta"
     : /dev/i.test(name)
-      ? "ai.larpcode.desktop.dev"
-      : "ai.larpcode.desktop"
+      ? "app.azurecode.desktop.dev"
+      : "app.azurecode.desktop"
 }
 
 // The app's settings file, under its channel's data folder in the launch's home.

@@ -14,9 +14,9 @@ import { CLI_BINARIES, nodePtyPackage } from "./script/utils"
 const { FileMatcher } = createRequire(import.meta.resolve("electron-builder"))("app-builder-lib/out/fileMatcher")
 
 const channels = [
-  { channel: "dev", appId: "app.azurecode.desktop.dev" },
-  { channel: "beta", appId: "app.azurecode.desktop.beta" },
-  { channel: "prod", appId: "app.azurecode.desktop" },
+  { channel: "dev", productName: "Azure Code Dev", appId: "app.azurecode.desktop.dev" },
+  { channel: "beta", productName: "Azure Code Beta", appId: "app.azurecode.desktop.beta" },
+  { channel: "prod", productName: "Azure Code", appId: "app.azurecode.desktop" },
 ] as const
 
 function load(channel: string, target?: string): Configuration {
@@ -48,15 +48,14 @@ function trimFilter(dir: string, config: Configuration) {
   ]).createFilter()
 }
 
-test.each(channels)("channel identity for $channel", ({ channel, appId }) => {
+test.each(channels)("channel identity for $channel", ({ channel, productName, appId }) => {
   const config = load(channel)
   expect(config.appId).toBe(appId)
-  // This metadata points to the upstream project. Azure Code disables its
-  // custom updater until a fork feed is available. This generic feed is
-  // only what electron-builder records for packaged metadata.
+  expect(config.productName).toBe(productName)
+  // Only the fork may supply release metadata to packaged builds.
   expect(config.publish).toEqual({
     provider: "generic",
-    url: "https://github.com/Tazmyan/LarpCode/releases/latest/download/",
+    url: "https://github.com/nextz0123/azure-code/releases/latest/download/",
     channel: "latest",
   })
   expect(config.extraMetadata?.desktopName).toBe(`${appId}.desktop`)

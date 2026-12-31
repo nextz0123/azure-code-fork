@@ -103,7 +103,7 @@ await writeFile(
   JSON.stringify(
     {
       name: "larpcode-desktop",
-      productName: "LarpCode",
+      productName: "Azure Code",
       version,
       type: manifest.type ?? "module",
       main: "./out/main/index.js",

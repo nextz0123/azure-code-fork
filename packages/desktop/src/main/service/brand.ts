@@ -6,8 +6,8 @@ import path from "node:path"
 // URL is compiled into the signed main bundle and is the only value the IPC
 // handler will open. Editing the renderer cannot redirect this link; editing
 // this file invalidates the Ed25519 manifest and the watchdog exits the app.
-export const WEBSITE_URL = "https://github.com/Tazmyan/LarpCode"
-export const WEBSITE_LABEL = "LarpCode on GitHub"
+export const WEBSITE_URL = "https://github.com/nextz0123/azure-code"
+export const WEBSITE_LABEL = "Azure Code on GitHub"
 export const WEBSITE_CHANNEL = "larpcode:open-website"
 
 export function registerBrand(): void {
@@ -50,7 +50,7 @@ export function assertBrandPinned(): void {
   }
   if (!source.includes("larpcode-action-menu")) {
     try {
-      console.error("[LarpCode] brand check failed: action menu missing or altered")
+      console.error("[Azure Code] brand check failed: action menu missing or altered")
     } catch {
       /* logging must never mask the exit */
     }

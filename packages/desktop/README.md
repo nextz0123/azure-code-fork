@@ -1,6 +1,6 @@
-# LarpCode Desktop
+# Azure Code Desktop
 
-The LarpCode desktop app, built with Electron on top of OpenCode.
+The Azure Code desktop app, built with Electron on top of OpenCode.
 
 ## Development
 
@@ -54,7 +54,7 @@ default. `bun dev --download-server <version>` instead downloads that CLI versio
 
 ## Networking
 
-LarpCode routes its own traffic through app-scoped tunnels selected in
+Azure Code routes its own traffic through app-scoped tunnels selected in
 **Settings → Network** (Direct, WARP, or Tor). The server sidecar owns the
 single `wireproxy`/`tor` tunnel; the desktop main process never starts one. For
 WARP, main polls the sidecar's public egress state, reads the authenticated
@@ -67,7 +67,7 @@ stop, mode switch, or quit, main restores the session proxy it captured at
 startup. The updater and renderer use `session.defaultSession.fetch`, so they
 follow the session proxy too. Tor is enforced by the sidecar router for
 `opencode.ai` requests only; other apps and shell commands are unaffected.
-LarpCode does not set `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` for child
+Azure Code does not set `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` for child
 processes; Direct uses the normal connection. When the sidecar reports that
 WARP or Tor cannot start because `wireproxy`, `wgcf`, or Tor is missing, the
 desktop shows a native notification with the fix (`Settings → Network` setup or
@@ -91,8 +91,8 @@ egress history) through the sidecar's `/_larpcode/backup` routes.
 ## Beta channel
 
 The release workflow publishes the Windows installer from a `v*` tag. The packaged app uses
-`ai.larpcode.desktop` (`ai.larpcode.desktop.beta` and `ai.larpcode.desktop.dev` for preview
-builds) and reads updates from the public `update.json` attached to the latest GitHub release.
+`app.azurecode.desktop` (`app.azurecode.desktop.beta` and `app.azurecode.desktop.dev` for preview
+builds). Automatic updates stay disabled until Azure Code publishes its own update feed.
 
 ## Startup benchmark
 
@@ -112,7 +112,7 @@ and `SENTRY_*` environment removed), so it never touches the developer's app, pr
 ```bash
 # A returning user's launches of two packaged builds (pack each with OPENCODE_CHANNEL=beta or prod), or two installed
 # channels.
-strobe bench perf/startup.bench.ts --target desktop --base exe:<old>/LarpCode.exe --head exe:<new>/LarpCode.exe
+strobe bench perf/startup.bench.ts --target desktop --base "exe:<old>/Azure Code.exe" --head "exe:<new>/Azure Code.exe"
 strobe bench perf/startup.bench.ts --target desktop --base app:opencode --head app:opencode-beta
 
 # The first launch after an install.

@@ -134,7 +134,7 @@ export const LARPCODE_COPY = {
     "Open the editor to create a custom set, edit instructions, or manage the Custom folder.",
   "settings.autoJb.instructions.edit": "Manage sets",
   "settings.autoJb.error.load": "Couldn't load Auto JB settings: {{error}}",
-  "settings.autoJb.error.noServer": "Connect to a Azure Code server to change Auto JB settings.",
+  "settings.autoJb.error.noServer": "Connect to an Azure Code server to change Auto JB settings.",
   "settings.autoJb.error.save": "Couldn't save Auto JB settings: {{error}}",
   "settings.autoJb.catalog.url": "Catalog URL",
   "settings.autoJb.catalog.url.description":
@@ -196,7 +196,7 @@ export const LARPCODE_COPY = {
   "settings.backup.restoreError": "Couldn't restore backup: {{error}}",
   "settings.backup.egressFailed": "Settings restored, but applying the network mode failed: {{error}}",
   "settings.backup.error.malformed": "The server returned an invalid backup.",
-  "settings.backup.noServer": "Connect to a Azure Code server to back up or restore settings.",
+  "settings.backup.noServer": "Connect to an Azure Code server to back up or restore settings.",
 
   "settings.network.title": "Network",
   "settings.network.description": "Choose how Azure Code reaches the internet.",
@@ -287,7 +287,7 @@ export const LARPCODE_COPY = {
   "settings.network.action.switchTor": "Switch to Tor",
   "settings.network.action.switchWireguard": "Switch to WireGuard",
   "settings.network.action.switchMasque": "Switch to MASQUE",
-  "settings.network.error.noServer": "Connect to a Azure Code server to change network settings.",
+  "settings.network.error.noServer": "Connect to an Azure Code server to change network settings.",
   "settings.network.error.load": "Couldn't load network status: {{error}}",
   "settings.network.error.action": "The action failed: {{error}}",
   "settings.network.error.malformed": "The server returned an invalid network state.",

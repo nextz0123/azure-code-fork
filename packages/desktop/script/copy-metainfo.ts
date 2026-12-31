@@ -6,15 +6,15 @@ const channel = arg === "dev" || arg === "beta" || arg === "prod" ? arg : resolv
 
 const appId =
   channel === "prod"
-    ? "ai.larpcode.desktop"
+    ? "app.azurecode.desktop"
     : channel === "beta"
-      ? "ai.larpcode.desktop.beta"
-      : "ai.larpcode.desktop.dev"
+      ? "app.azurecode.desktop.beta"
+      : "app.azurecode.desktop.dev"
 
 const productName =
   channel === "prod" || channel === "local"
-    ? "LarpCode"
-    : `LarpCode ${channel.charAt(0).toUpperCase() + channel.slice(1)}`
+    ? "Azure Code"
+    : `Azure Code ${channel.charAt(0).toUpperCase() + channel.slice(1)}`
 
 const summary = `Open source AI coding app${channel === "dev" || channel === "beta" ? ` (${channel})` : ""}`
 
@@ -28,13 +28,13 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <name>${productName}</name>
   <summary>${summary}</summary>
 
-  <developer id="io.github.tazmyan">
-    <name>Tazmyan</name>
+  <developer id="io.github.nextz0123">
+    <name>nextz0123</name>
   </developer>
 
   <description>
     <p>
-      LarpCode is an open source AI coding app built on OpenCode. It helps you
+      Azure Code is an open source coding app based on LarpCode and OpenCode. It helps you
       write and run code with the AI model and provider you choose.
     </p>
   </description>
@@ -43,15 +43,8 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <content_rating type="oars-1.1" />
 
-  <url type="bugtracker">https://github.com/Tazmyan/LarpCode/issues</url>
-  <url type="homepage">https://github.com/Tazmyan/LarpCode</url>
-  <url type="vcs-browser">https://github.com/Tazmyan/LarpCode</url>
-
-  <screenshots>
-    <screenshot type="default">
-      <image>https://raw.githubusercontent.com/Tazmyan/LarpCode/main/packages/web/src/assets/lander/screenshot.png</image>
-    </screenshot>
-  </screenshots>
+  <url type="homepage">https://github.com/nextz0123/azure-code</url>
+  <url type="vcs-browser">https://github.com/nextz0123/azure-code</url>
 </component>
 `
 

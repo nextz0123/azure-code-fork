@@ -12,6 +12,13 @@ import {
 } from "./desktop-native"
 
 describe("desktop native translations", () => {
+  test("the app menu shows the product name in every locale", async () => {
+    for (const locale of DESKTOP_NATIVE_LOCALES) {
+      const { dict } = await import(`./${locale}`)
+      expect(dict["desktop.menu.app"] ?? DESKTOP_NATIVE_ENGLISH["desktop.menu.app"], locale).toBe("Azure Code")
+    }
+  })
+
   test("accepts the exact typed bundle", () => {
     const bundle = createDesktopNativeBundle("en", (key) => DESKTOP_NATIVE_ENGLISH[key])
     expect(parseDesktopNativeBundle(bundle)).toEqual(bundle)

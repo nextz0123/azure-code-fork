@@ -46,7 +46,7 @@ import {
 
 const RESET_STORAGE_KEY = "larpcode.reset.last"
 const UPDATE_ACK_KEY = "larpcode.update.ack.version"
-const WEBSITE_URL = "https://github.com/Tazmyan/LarpCode"
+const WEBSITE_URL = "https://github.com/nextz0123/azure-code"
 
 type Translate = ReturnType<typeof useLanguage>["t"]
 type Language = ReturnType<typeof useLanguage>
